@@ -10,7 +10,6 @@ import {
   CUP,
   ITEM,
   LABEL_X,
-  ROUNDS_PER_LEVEL,
   SERIE_Y,
   SHELVES,
   makeRounds,
@@ -240,12 +239,8 @@ export class AlacenaScene extends MainGameScene {
     }
     // round solved
     this.state = 'busy';
-    const tk = this.token;
-    if (this.roundIx + 1 < ROUNDS_PER_LEVEL) {
-      void this.say('ala_round_done').then(() => {
-        if (tk === this.token && !this.leaving) this.after(300, () => this.startRound(this.roundIx + 1));
-      });
-    } else this.levelComplete('ala_level_done');
+    // the base counts it: rounds 1-3 cheer and go on, the 4th earns the badge
+    this.roundComplete('ala_level_done', () => this.startRound(this.roundIx + 1), ['ala_round_done']);
   }
 
   private wrong(v: ItemView): void {

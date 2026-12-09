@@ -9,7 +9,7 @@ Este documento **reemplaza la Parte III de `GAME_SPEC.md`**, que tenía 5 activi
 ## 1. Estructura
 
 - **4 zonas** en el mapa del bosque. Cada una tiene **exactamente 2 actividades**:
-  - **Juego principal** (con premio): 3 niveles de dificultad. Cada nivel superado da **1 insignia** que se pega en el **álbum central**. En total hay 4 × 3 = **12 insignias**.
+  - **Juego principal** (con premio): 3 niveles de dificultad, de **4 rondas** cada uno. Cada nivel superado da **1 insignia** que se pega en el **álbum central**. En total hay 4 × 3 = **12 insignias**.
   - **Juego secundario** (creativo o reflexivo): juego libre, **sin premios, sin puntaje, sin barra de progreso**.
 - El mapa es el centro. Desde ahí se entra **directo** a cualquiera de las 8 actividades; no hay pantalla intermedia de zona.
 - La guía es **Lola** (lechuza): da las consignas por voz, festeja y ayuda.
@@ -46,7 +46,17 @@ Estado de implementación: **las 4 zonas, el álbum y el festejo final están co
   - **Excepción: El objeto escondido (Zona 4)** usa *deducción progresiva*: nunca se ilumina la respuesta. Cada error trae una sola pista nueva que acota la búsqueda (§6.1).
 - **Inactividad**: a los 15 s, pista verbal; a los 30 s, ayuda visual. En la Zona 4 la ayuda visual se reemplaza por un repaso hablado de todas las pistas.
 - **Nunca** hay pantallas de "perdiste", vidas ni tiempo límite.
-- **Premio**: al completar un nivel, la insignia vuela hacia el marcador de insignias (abajo a la derecha) y se guarda en el álbum. Al terminar el nivel 3 aparece la pantalla de festejo con las 3 insignias del juego.
+- **Regla de 4 rondas por insignia** (`ROUNDS_TO_BADGE` en `MainGameScene`, igual para los 4 juegos principales):
+  - Cada nivel son **4 rondas seguidas**. Cada ronda trae un tablero o desafío nuevo, generado al azar, y nunca repite exactamente el anterior.
+  - **Marcador**: debajo de los botones de nivel hay una franja con **4 estrellas grandes**. Al terminar cada ronda se enciende una, con un giro y destellos, para que el chico vea cuánto le falta (1 de 4, 2 de 4, 3 de 4).
+  - **Rondas 1 a 3**: festejo breve (destellos, confeti chico y Lola contenta). Después de la frase de acierto del juego, Lola alienta y arranca enseguida la ronda siguiente:
+    - `ronda_1`: "¡Genial! Ya completaste una ronda. ¡Vamos por la siguiente!"
+    - `ronda_2`: "¡Muy bien! Ya tenés dos estrellas. ¡Seguimos!"
+    - `ronda_3`: "¡Falta poquito para tu insignia! Una ronda más."
+  - **Ronda 4**: se enciende la última estrella y recién ahí llega el festejo grande del nivel con la insignia (ver Premio).
+  - **El contador vuelve a 0** si el chico sale del juego o cambia de nivel con los botones, y también al empezar el nivel siguiente. Las insignias ya ganadas quedan guardadas en `localStorage`.
+  - El andamiaje de errores se reinicia en cada ronda nueva.
+- **Premio**: al completar las 4 rondas de un nivel, la insignia vuela hacia el marcador de insignias (abajo a la derecha), se guarda en el álbum y arranca solo el nivel siguiente. Al terminar el nivel 3 aparece la pantalla de festejo con las 3 insignias del juego.
 
 ### 2.3 Juegos secundarios
 
@@ -116,12 +126,14 @@ Estado de implementación: **las 4 zonas, el álbum y el festejo final están co
        - Si las dos cartas del par de la primera carta elegida (o, si no, de la segunda) ya fueron vistas, ese par late en amarillo hasta el próximo acierto y Lola dice `ayuda_visual`.
        - Si no, no se ilumina ninguna carta virgen: Lola anima a seguir explorando (`mem_seguir`: "¡Seguí dando vuelta cartas para descubrir dónde está su pareja!").
        - La misma regla vale para la ayuda visual por inactividad (§2.2).
-4. **Todos los pares.**
-   1. Lola dice "¡Encontraste todos los pares!".
-   2. La insignia del nivel vuela al marcador y se guarda.
-   3. Lola anuncia la insignia.
-   4. Las cartas se mezclan y arranca el nivel siguiente.
-   5. Después del nivel 3 se pasa a la pantalla de festejo.
+4. **Todos los pares** termina la ronda. Cada nivel son **4 tableros** (§2.2):
+   - **Tableros 1 a 3**: se enciende una estrella, Lola alienta (`ronda_n`) y se reparte un tablero nuevo, con otras cartas y otra mezcla, sin repetir la consigna del nivel.
+   - **Tablero 4**:
+     1. Lola dice "¡Encontraste todos los pares!".
+     2. La insignia del nivel vuela al marcador y se guarda.
+     3. Lola anuncia la insignia.
+     4. Las cartas se mezclan y arranca el nivel siguiente.
+     5. Después del nivel 3 se pasa a la pantalla de festejo.
 
 ### 3.2 Mañana, tarde y noche (secundario, `z1_momentos`)
 
@@ -176,7 +188,7 @@ El vocabulario apunta a chicos de 1er grado: se dice "ir al colegio" (no "al jar
 - Igual que en Mañana, tarde y noche, cada objeto se puede **arrastrar**, o **tocar y después tocar su lugar**. Tocar afuera lo devuelve a la mesada.
 - Al levantar un objeto, Lola nombra su color o su tamaño, o cuenta lo que tiene ("Tres caramelos.").
 
-**Rondas**: cada nivel tiene **2 rondas**. La insignia se gana al terminar la segunda.
+**Rondas**: cada nivel tiene **4 rondas** (§2.2): los dos criterios del nivel, cada uno **dos veces**, con objetos, colores y orden nuevos. Al ordenar todo, Lola dice "¡Qué ordenado quedó!". La insignia se gana al terminar la cuarta.
 
 | Nivel | Ronda | Modo | Objetos | Consigna |
 |---|---|---|---|---|
@@ -239,18 +251,18 @@ El vocabulario apunta a chicos de 1er grado: se dice "ir al colegio" (no "al jar
 - Debajo, **3 botones numéricos** de 72 px (`NUM`, y 346).
 - **Todo objeto se puede tocar para contarlo**: Lola dice el número y el objeto queda con una etiqueta (1, 2, 3…). Cada objeto ocupa una celda de toque de al menos 70×70.
 
-**Rondas**: 3 por nivel. La insignia se gana al terminar la tercera. Contenido en `src/data/conteo.ts`.
+**Rondas**: 4 por nivel (§2.2). La insignia se gana al terminar la cuarta. Contenido en `src/data/conteo.ts`.
 
 | Nivel | Rondas | Consigna |
 |---|---|---|
-| 1 | contar (2–5) · juntar (2–5) · contar (1–5) | "¿Cuántas flores hay? Contalas y tocá el número." / "Poné cuatro manzanas en la canasta." |
-| 2 | contar (6–10) · comparar · juntar (6–10) | "¿En qué canasta hay más bellotas?" / "Juntá ocho bellotas en la canasta." |
-| 3 | 3 sumas (una de manzanas, una de flores y una de vaquitas) | "Hay tres manzanas rojas y dos manzanas verdes. ¿Cuántas manzanas hay en total?" |
+| 1 | contar (2–5) · juntar (2–5) · contar (1–5, otro objeto) · juntar (2–5, otra cantidad) | "¿Cuántas flores hay? Contalas y tocá el número." / "Poné cuatro manzanas en la canasta." |
+| 2 | contar (6–10) · comparar · juntar (6–10) · contar (6–10, otro objeto) | "¿En qué canasta hay más bellotas?" / "Juntá ocho bellotas en la canasta." |
+| 3 | 4 sumas distintas (una de manzanas, una de flores, una de vaquitas y una más), en orden al azar | "Hay tres manzanas rojas y dos manzanas verdes. ¿Cuántas manzanas hay en total?" |
 
 - **Juntar**: tocar un objeto de la pila lo pone en la canasta (5×2 lugares) y Lola cuenta en voz alta. Tocar la canasta saca el último. El botón verde (✓) confirma.
 - **Comparar**: dos canastas, una arriba de la otra, con 3 a 9 objetos (diferencia mínima de 2). Se toca la canasta. Los objetos de una canasta se dibujan más chicos al azar, para que el tamaño no delate la respuesta.
 - **Sumar**: dos grupos (dos colores, o vaquitas que "llegan volando") con un signo **+** grande entre ellos; el segundo grupo aparece un momento después. Hay 9 sumas fijas con locución propia (`con_s_<tipo>_<a>_<b>`), de total 4 a 8.
-- **Acierto**: Lola dice el número y festeja (`con_bien_1..3`), y pasa a la ronda siguiente.
+- **Acierto**: Lola dice el número y festeja (`con_bien_1..3`). Se enciende una estrella y pasa a la ronda siguiente (§2.2).
 - **Error** (sonido suave, el botón o la canasta tiembla):
   - 1er error, "contar despacio":
     - Contar y sumar: se borran las etiquetas, los objetos se mecen invitando a tocarlos de a uno y Lola dice `con_casi_contar`.
@@ -312,7 +324,7 @@ El vocabulario apunta a chicos de 1er grado: se dice "ir al colegio" (no "al jar
   - **cosas únicas** que sirven de referencia: maceta azul, maceta roja, maceta amarilla, tronco, hongo.
 - Detrás de una de ellas está lo que se busca: la **pelota**, la **llave** o la **linterna**.
 
-**Rondas**: 3 por nivel, una por objeto (pelota, llave y linterna, en orden al azar). La insignia se gana al terminar la tercera. Contenido en `src/data/cuadricula.ts`.
+**Rondas**: 4 por nivel (§2.2): una por objeto (pelota, llave y linterna, en orden al azar) y una cuarta con uno de ellos otra vez, nunca dos veces seguidas. Cada ronda tiene un jardín y un escondite nuevos. La insignia se gana al terminar la cuarta. Contenido en `src/data/cuadricula.ts`.
 
 **Regla de deducción progresiva**: Lola da **una sola pista por vez** y **nunca marca la respuesta**: no hay resaltado de celdas, ni siquiera tras varios errores. Cada error trae **una pista nueva** que acota la búsqueda, hasta que el chico deduce dónde está y lo encuentra por sus propios medios.
 
@@ -382,7 +394,7 @@ src/
 ├── data/              activities (zonas, actividades, las 12 insignias) y el contenido de cada juego:
 │                      memotest, momentos, alacena, historias, conteo, estaciones, cuadricula, laminas
 └── scenes/
-    ├── MainGameScene.ts      base de los juegos principales: 3 niveles, andamiaje, insignia, HUD
+    ├── MainGameScene.ts      base de los juegos principales: 3 niveles de 4 rondas, estrellas, andamiaje, insignia, HUD
     ├── SideGameScene.ts      base de los juegos secundarios: salir/repetir, sin premios
     ├── MapScene.ts, AlbumScene.ts, RewardScene.ts, FinaleScene.ts, Title/SignIn/Boot
     ├── zone1/MemotestScene.ts, zone1/MomentosScene.ts

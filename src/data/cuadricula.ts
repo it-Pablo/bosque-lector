@@ -6,7 +6,7 @@ export type Hider = Generic | Landmark;
 export type Target = 'pelota' | 'llave' | 'linterna';
 
 export const ROW_NAMES = ['A', 'B', 'C', 'D'];
-export const ROUNDS_PER_LEVEL = 3;
+export const ROUNDS_PER_LEVEL = 4;
 
 export interface Pos {
   r: number;
@@ -206,5 +206,8 @@ function makeRound(level: number, target: Target): Round {
 }
 
 export function makeRounds(level: number): Round[] {
-  return shuffle<Target>(['pelota', 'llave', 'linterna']).map((t) => makeRound(level, t));
+  // the three objects, plus one of them again (never twice in a row), each on a new garden
+  const order = shuffle<Target>(['pelota', 'llave', 'linterna']);
+  order.push(shuffle(order.slice(0, 2))[0]);
+  return order.map((t) => makeRound(level, t));
 }

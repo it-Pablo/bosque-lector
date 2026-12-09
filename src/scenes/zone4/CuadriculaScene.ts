@@ -9,7 +9,6 @@ import type { ActivityId } from '../../data/activities';
 import {
   CELL,
   HEAD,
-  ROUNDS_PER_LEVEL,
   ROW_NAMES,
   clueVoice,
   gridOrigin,
@@ -176,12 +175,11 @@ export class CuadriculaScene extends MainGameScene {
     const cx = v.hit.x + CELL / 2;
     const cy = v.hit.y + CELL / 2;
     this.confetti.push(...makeConfetti(24, cx, cy));
-    const tk = this.token;
-    void this.say(`cua_bien_${(this.praise++ % 3) + 1}`, `cua_hallado_${this.round.target}`).then(() => {
-      if (tk !== this.token || this.leaving) return;
-      if (this.roundIx + 1 < ROUNDS_PER_LEVEL) this.after(400, () => this.startRound(this.roundIx + 1));
-      else this.levelComplete('cua_level_done');
-    });
+    // the base counts it: rounds 1-3 cheer and go on, the 4th earns the badge
+    this.roundComplete('cua_level_done', () => this.startRound(this.roundIx + 1), [
+      `cua_bien_${(this.praise++ % 3) + 1}`,
+      `cua_hallado_${this.round.target}`,
+    ]);
   }
 
   /** no cell is ever lit here: after a long pause Lola goes over every clue again */

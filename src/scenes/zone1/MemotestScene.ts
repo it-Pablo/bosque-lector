@@ -48,6 +48,12 @@ export class MemotestScene extends MainGameScene {
 
   // ------------------------------------------------------------------ board
   protected startLevel(level: number, first: boolean): void {
+    const intro = level === 1 ? (first ? 'mem_intro_1' : 'mem_intro_1_short') : `mem_intro_${level}`;
+    this.deal(level, intro);
+  }
+
+  /** A new shuffled board for `level`; `intro` is spoken first (none between the rounds of a level). */
+  private deal(level: number, intro: string | null): void {
     for (const c of this.cards) this.removeHit(c.hit);
     this.board++;
     this.first = null;
@@ -70,8 +76,11 @@ export class MemotestScene extends MainGameScene {
       return view;
     });
     audio.sfx('whoosh');
+    if (!intro) {
+      this.state = 'play';
+      return;
+    }
     this.state = 'intro';
-    const intro = level === 1 ? (first ? 'mem_intro_1' : 'mem_intro_1_short') : `mem_intro_${level}`;
     const b = this.board;
     void this.say(intro).then(() => {
       if (b === this.board && this.state === 'intro') this.state = 'play';
@@ -124,7 +133,9 @@ export class MemotestScene extends MainGameScene {
       for (const c of [a, b]) this.confetti.push(...makeConfetti(14, c.hit.x + c.hit.w / 2, c.hit.y + c.hit.h / 2));
       const v = `mem_match_${(this.matchVoice++ % 3) + 1}`;
       if (this.cards.every((c) => c.matched)) {
-        void audio.say(v).then(() => this.levelComplete('mem_level_done'));
+        // the base counts it: rounds 1-3 cheer and deal a new board, the 4th earns the badge
+        this.state = 'check';
+        this.roundComplete('mem_level_done', () => this.deal(this.level, null), [v]);
       } else {
         void audio.say(v);
         this.after(T.afterMatch, () => (this.state = 'play'));

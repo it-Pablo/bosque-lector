@@ -1,4 +1,4 @@
-/** Ordenar la alacena (GAME_DESIGN.md §4.1): classification and seriation rounds, 2 rounds per level. */
+/** Ordenar la alacena (GAME_DESIGN.md §4.1): classification and seriation rounds, 4 rounds per level (each criterion twice, new items each time). */
 import type { ColorId } from '../ui/draw';
 import { shuffle } from './memotest';
 
@@ -36,7 +36,7 @@ export interface Round {
   casi: string;
 }
 
-export const ROUNDS_PER_LEVEL = 2;
+export const ROUNDS_PER_LEVEL = 4;
 
 /** Layout (logical coords). The cupboard sits right of Lola; the counter (tray) runs below it. */
 export const ITEM = { w: 72, h: 88 };
@@ -136,7 +136,8 @@ function roundBaskets(): Round {
 }
 
 export function makeRounds(level: number): Round[] {
-  if (level === 1) return [roundColor(), roundSize()];
-  if (level === 2) return [roundTall(), roundWide()];
-  return [roundCount(), roundBaskets()];
+  // each criterion comes back with new colours, kinds and order
+  if (level === 1) return [roundColor(), roundSize(), roundColor(), roundSize()];
+  if (level === 2) return [roundTall(), roundWide(), roundTall(), roundWide()];
+  return [roundCount(), roundBaskets(), roundCount(), roundBaskets()];
 }

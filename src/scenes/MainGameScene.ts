@@ -10,14 +10,17 @@ import { finaleDue } from '../core/album';
 
 /** Inactivity before the first (verbal) and second (visual) idle hint, ms. */
 export const IDLE_HINT_MS = 15000;
+/** Rounds in a row needed to earn a level's badge (GAME_DESIGN.md §2.2). */
+export const ROUNDS_TO_BADGE = 4;
 
 /**
  * Base for the 4 main games (GAME_DESIGN.md §2.2):
  * - 3 difficulty levels, selectable with the top-left level buttons;
  * - 2-step error scaffolding: 1st error -> verbal hint / "casi", 2nd and later -> visual help (reset on success);
  * - idle hints (verbal at 15 s, visual at 30 s);
- * - finishing a level awards a badge that flies into the badge tray, then the next level starts;
- *   after level 3 the RewardScene is shown.
+ * - a level is 4 rounds in a row (a new random board each time), counted by 4 stars under the level buttons;
+ *   rounds 1-3 get a short cheer, the 4th awards the badge, which flies into the badge tray, then the next level
+ *   starts; after level 3 the RewardScene is shown. Leaving or changing level resets the count.
  * Shared HUD: exit (bottom-left), repeat (next to it), Lola, level buttons, badge tray (bottom-right).
  */
 export abstract class MainGameScene extends Scene {
@@ -51,6 +54,12 @@ export abstract class MainGameScene extends Scene {
   private repeatHit!: Hit;
   private levelHits: Hit[] = [];
   private trayPulse = { v: 0 };
+  /** rounds completed in the current attempt at this level (0-4) */
+  protected roundsDone = 0;
+  /** bumped whenever the attempt restarts, so a pending round transition is dropped */
+  private attempt = 0;
+  /** pop of the star that was just earned */
+  private starPop = { i: -1, v: 0 };
 
   enter(): void {
     this.exitHit = this.addHit({ x: 0, y: 400, w: 200, h: 80, onDown: () => this.leave() });
@@ -63,6 +72,7 @@ export abstract class MainGameScene extends Scene {
     const firstMissing = [1, 2, 3].find((l) => !store.hasBadge(badgeId(this.activity, l)));
     this.level = firstMissing ?? 1;
     this.errors = 0;
+    this.resetRounds();
     this.startLevel(this.level, (store.current?.done[this.activity] ?? 0) === 0 && this.level === 1);
   }
 
@@ -114,8 +124,50 @@ export abstract class MainGameScene extends Scene {
     audio.stopVoice();
     this.level = l;
     this.errors = 0;
+    this.resetRounds();
     this.noteAction();
     this.startLevel(l, false);
+  }
+
+  private resetRounds(): void {
+    this.roundsDone = 0;
+    this.attempt++;
+    this.starPop.i = -1;
+  }
+
+  /**
+   * Call when a round is solved. `lead` are the game's own success lines (said first).
+   * Rounds 1-3: a short cheer, a star lights up, Lola encourages (`ronda_n`) and `next()` builds a new round.
+   * Round 4: the last star lights up and the level is complete (`levelDone` voice, badge, next level).
+   */
+  protected roundComplete(levelDone: string, next: () => void, lead: string[] = []): void {
+    if (this.finishing || this.leaving) return;
+    const n = Math.min(this.roundsDone + 1, ROUNDS_TO_BADGE);
+    this.roundsDone = n;
+    this.starPop.i = n - 1;
+    this.starPop.v = 0;
+    this.tweens.to(this.starPop, { v: 1 }, 0.5, ease.outBack);
+    audio.sfx('sparkle');
+    const at = this.attempt;
+    if (n >= ROUNDS_TO_BADGE) {
+      const go = (): void => {
+        if (at === this.attempt && !this.leaving) this.levelComplete(levelDone);
+      };
+      if (lead.length) void this.say(...lead).then(go);
+      else go();
+      return;
+    }
+    this.lola.cheer(1.6);
+    this.confetti.push(...makeConfetti(30, 125, 104));
+    void this.say(...lead, `ronda_${n}`).then(() => {
+      if (at !== this.attempt || this.leaving || this.finishing) return;
+      this.errors = 0;
+      this.noteAction();
+      audio.sfx('whoosh');
+      this.after(250, () => {
+        if (at === this.attempt && !this.leaving) next();
+      });
+    });
   }
 
   /** Call when the level is solved: celebrates, awards the badge, then continues. */
@@ -159,6 +211,7 @@ export abstract class MainGameScene extends Scene {
     }
     this.level++;
     this.errors = 0;
+    this.resetRounds();
     this.finishing = false;
     this.noteAction();
     audio.sfx('whoosh');
@@ -219,6 +272,7 @@ export abstract class MainGameScene extends Scene {
       ctx.restore();
       if (store.hasBadge(badgeId(this.activity, l))) badge(ctx, this.activity, l, cx + 22, cy + 22, 11, true);
     });
+    this.drawRoundStars(ctx);
     // exit + repeat (same corner, same icons in every activity)
     roundButton(ctx, 62, 440, 32, PALETTE.orange, 'back', this.exitHit.hover, this.exitHit.press);
     roundButton(ctx, 242, 442, 30, PALETTE.purple, 'speaker', this.repeatHit.hover, this.repeatHit.press);
@@ -240,5 +294,48 @@ export abstract class MainGameScene extends Scene {
     }
     drawConfetti(ctx, this.confetti);
     if (this.flying) badge(ctx, this.activity, this.flying.level, this.flying.x, this.flying.y, this.flying.r, true);
+  }
+
+  /** 4 big stars under the level buttons: how many rounds are done and how many are left for the badge. */
+  private drawRoundStars(ctx: CanvasRenderingContext2D): void {
+    // a soft strip behind them, so they read on every background
+    roundRect(ctx, 14, 80, 210, 48, 24);
+    ctx.fillStyle = 'rgba(255,255,255,.6)';
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = zoneOf(this.activity).color;
+    ctx.stroke();
+    for (let i = 0; i < ROUNDS_TO_BADGE; i++) {
+      const cx = 44 + i * 50;
+      const cy = 104;
+      const on = i < this.roundsDone;
+      const pop = this.starPop.i === i ? this.starPop.v : 1;
+      const k = on ? 0.4 + pop * 0.6 + (this.starPop.i === i ? Math.sin(pop * Math.PI) * 0.35 : 0) : 1;
+      ctx.save();
+      ctx.translate(cx, cy);
+      if (on && this.starPop.i === i) ctx.rotate((1 - pop) * -1.2);
+      ctx.scale(k, k);
+      ctx.beginPath();
+      for (let j = 0; j < 10; j++) {
+        const r = j % 2 ? 9.5 : 22;
+        const a = -Math.PI / 2 + (j * Math.PI) / 5;
+        if (j) ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        else ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.lineJoin = 'round';
+      ctx.fillStyle = on ? '#ffd23f' : '#fff';
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = on ? '#e0a100' : 'rgba(90,80,110,.4)';
+      ctx.stroke();
+      if (on) {
+        ctx.beginPath();
+        ctx.ellipse(-5, -6, 4, 2.5, -0.6, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,.7)';
+        ctx.fill();
+      }
+      ctx.restore();
+    }
   }
 }

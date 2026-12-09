@@ -13,7 +13,7 @@ export type Round =
   /** a + b with two tones, tap the total */
   | { mode: 'sumar'; kind: Kind; a: number; b: number; tones: [Tone, Tone]; options: number[]; intro: string[] };
 
-export const ROUNDS_PER_LEVEL = 3;
+export const ROUNDS_PER_LEVEL = 4;
 
 // ------------------------------------------------------------------ layout (logical 640×480)
 /** play mat (count & sum rounds) */
@@ -113,18 +113,24 @@ const SUMS: { kind: Kind; a: number; b: number; tones: [Tone, Tone] }[] = [
 ];
 export const sumVoice = (kind: Kind, a: number, b: number): string => `con_s_${kind}_${a}_${b}`;
 
+/** 4 different sums: one of each kind, plus one more from the rest of the pool. */
 function sumas(): Round[] {
-  return (['manzana', 'flor', 'vaquita'] as Kind[]).map((k) => {
-    const s = shuffle(SUMS.filter((x) => x.kind === k))[0];
-    return { mode: 'sumar', ...s, options: options(s.a + s.b, 10), intro: [sumVoice(s.kind, s.a, s.b)] };
-  });
+  const picked = (['manzana', 'flor', 'vaquita'] as Kind[]).map((k) => shuffle(SUMS.filter((x) => x.kind === k))[0]);
+  picked.push(shuffle(SUMS.filter((x) => !picked.includes(x)))[0]);
+  return picked.map((s) => ({ mode: 'sumar', ...s, options: options(s.a + s.b, 10), intro: [sumVoice(s.kind, s.a, s.b)] }));
 }
 
 export function makeRounds(level: number): Round[] {
   if (level === 1) {
     const first = contar(2, 5);
-    return [first, juntar(2, 5), contar(1, 5, first.kind)];
+    const gather = juntar(2, 5);
+    let gather2 = juntar(2, 5);
+    for (let i = 0; i < 20 && gather2.intro[0] === gather.intro[0]; i++) gather2 = juntar(2, 5);
+    return [first, gather, contar(1, 5, first.kind), gather2];
   }
-  if (level === 2) return [contar(6, 10), comparar(), juntar(6, 10)];
+  if (level === 2) {
+    const first = contar(6, 10);
+    return [first, comparar(), juntar(6, 10), contar(6, 10, first.kind)];
+  }
   return shuffle(sumas());
 }

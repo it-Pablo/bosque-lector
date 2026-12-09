@@ -40,6 +40,9 @@
   "comun": {
     "y": "y",
     "ayuda_visual": "Te ayudo: mirá lo que brilla.",
+    "ronda_1": "¡Genial! Ya completaste una ronda. ¡Vamos por la siguiente!",
+    "ronda_2": "¡Muy bien! Ya tenés dos estrellas. ¡Seguimos!",
+    "ronda_3": "¡Falta poquito para tu insignia! Una ronda más.",
     "forma_circulo": "círculo",
     "forma_cuadrado": "cuadrado",
     "forma_triangulo": "triángulo",

@@ -14,7 +14,6 @@ import {
   NUM,
   PILE,
   READY,
-  ROUNDS_PER_LEVEL,
   SUM,
   basketSlot,
   cells,
@@ -342,16 +341,8 @@ export class ConteoScene extends MainGameScene {
     this.lola.cheer(1);
     this.confetti.push(...makeConfetti(16, 440, 180));
     for (const v of this.things) if (this.round.mode !== 'juntar' || v.inBasket) this.flash(v);
-    const tk = this.token;
-    if (this.roundIx + 1 < ROUNDS_PER_LEVEL) {
-      void this.say(...keys).then(() => {
-        if (tk === this.token && !this.leaving) this.after(400, () => this.startRound(this.roundIx + 1));
-      });
-    } else {
-      void this.say(...keys).then(() => {
-        if (tk === this.token && !this.leaving) this.levelComplete('con_level_done');
-      });
-    }
+    // the base counts it: rounds 1-3 cheer and go on, the 4th earns the badge
+    this.roundComplete('con_level_done', () => this.startRound(this.roundIx + 1), keys);
   }
 
   /** Lola counts the things aloud, each one lighting up and keeping its number. Resolves false if interrupted. */
