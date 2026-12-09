@@ -1,4 +1,4 @@
-# GAME_DESIGN.md — Bosque Lector (diseño definitivo)
+# GAME_DESIGN.md — El Bosque de Lola (diseño definitivo)
 
 Juego educativo original para chicos de 4 a 6 años, en español rioplatense (voseo). Es de diseño propio: personajes, arte, textos y voces son nuestros. De la auditoría del material de 1998 ([`GAME_SPEC.md`](GAME_SPEC.md)) solo tomamos ideas de **estructura y pedagogía**: el mapa de 4 zonas, los juegos con niveles y el refuerzo amable ante el error.
 
@@ -34,6 +34,7 @@ Estado de implementación: **las 4 zonas, el álbum y el festejo final están co
 - Objetivos táctiles de **64×64 como mínimo**, con separación generosa.
 - **Feedback en menos de 100 ms**: hundimiento visual al tocar y un sonido corto.
 - Toda consigna se da por voz; ningún texto en pantalla es imprescindible para jugar.
+- **Todo texto en pantalla va en IMPRENTA MAYÚSCULA**, la letra con la que empiezan a leer en Sala de 5 y 1.º grado. La conversión es central: `text()` en `src/ui/draw.ts` pasa cada cadena por `toLocaleUpperCase('es')` (Ñ y tildes incluidas), así que los datos y el guion de voces se escriben en minúscula normal. Tipografía de palo seco en negrita, sin cursiva; si una palabra no entra en su botón, tarjeta o globo, `text()` achica la letra hasta el ancho máximo que le pasa cada escena.
 - Funciona con mouse o táctil. Teclado opcional: `Esc` sale y `F` pasa a pantalla completa.
 
 ### 2.2 Juegos principales: niveles, andamiaje y premio

@@ -51,7 +51,7 @@ export class RewardScene extends Scene {
     ctx.lineWidth = 6;
     ctx.strokeStyle = PALETTE.wood;
     ctx.stroke();
-    text(ctx, ACTIVITIES[this.activity].name, 445, 158, 20, PALETTE.ink, 'center', '');
+    text(ctx, ACTIVITIES[this.activity].name, 445, 158, 20, PALETTE.ink, 'center', '', 320);
     for (let l = 1; l <= LEVELS; l++) {
       const bounce = Math.sin(this.t * 4 + l) * 4;
       badge(ctx, this.activity, l, 330 + (l - 1) * 115, 228 + bounce, 40, store.hasBadge(badgeId(this.activity, l)));

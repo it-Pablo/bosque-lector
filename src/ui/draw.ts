@@ -24,6 +24,12 @@ export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w
   ctx.closePath();
 }
 
+/** Spanish-aware upper case (ñ → Ñ, á → Á). */
+export function upper(s: string): string {
+  return s.toLocaleUpperCase('es');
+}
+
+/** Draws one line of text in capitals; shrinks the font to fit `maxW` if needed. */
 export function text(
   ctx: CanvasRenderingContext2D,
   s: string,
@@ -33,8 +39,16 @@ export function text(
   color = '#fff',
   align: CanvasTextAlign = 'center',
   outline = PALETTE.ink,
+  maxW = 620,
 ): void {
+  // Children 5-6 learn to read in IMPRENTA MAYÚSCULA: every on-screen string is drawn in capitals.
+  s = upper(s);
   ctx.font = `bold ${size}px ${FONT}`;
+  const w = ctx.measureText(s).width;
+  if (w > maxW) {
+    size = Math.floor((size * maxW) / w);
+    ctx.font = `bold ${size}px ${FONT}`;
+  }
   ctx.textAlign = align;
   ctx.textBaseline = 'middle';
   if (outline) {

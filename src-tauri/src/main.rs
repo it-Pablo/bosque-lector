@@ -5,5 +5,5 @@ fn main() {
     // The whole game is the web build in ../dist, embedded in the executable: nothing is loaded from the network.
     tauri::Builder::default()
         .run(tauri::generate_context!())
-        .expect("no se pudo iniciar Bosque Lector");
+        .expect("no se pudo iniciar El Bosque de Lola");
 }

@@ -1,4 +1,4 @@
-# Bosque Lector
+# El Bosque de Lola
 
 Juego educativo para chicos de 4 a 6 años, en español rioplatense: 4 zonas, 8 actividades y un álbum de 12 insignias, con la guía de Lola la lechuza. Todo el arte, las voces y los textos son propios. Funciona **100 % sin internet**.
 
@@ -79,8 +79,8 @@ Ese comando corre `npm run build` y después compila en modo release. El resulta
 | Archivo | Qué es |
 |---|---|
 | `bosque-lector.exe` | El juego, como ejecutable suelto |
-| `bundle\nsis\Bosque Lector_0.1.0_x64-setup.exe` | Instalador recomendado: no pide administrador |
-| `bundle\msi\Bosque Lector_0.1.0_x64_es-ES.msi` | Instalador MSI, para escuelas o despliegues con GPO |
+| `bundle\nsis\El Bosque de Lola_0.1.0_x64-setup.exe` | Instalador recomendado: no pide administrador |
+| `bundle\msi\El Bosque de Lola_0.1.0_x64_es-ES.msi` | Instalador MSI, para escuelas o despliegues con GPO |
 
 Para probar la app de escritorio con recarga en vivo:
 

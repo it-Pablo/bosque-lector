@@ -3,7 +3,7 @@ import { assets } from '../../engine/Assets';
 import { audio } from '../../engine/Audio';
 import { W, H } from '../../engine/Game';
 import { ease } from '../../engine/Tween';
-import { roundRect, star, text, PALETTE, FONT } from '../../ui/draw';
+import { roundRect, star, text, upper, PALETTE, FONT } from '../../ui/draw';
 import { Lola } from '../../ui/Lola';
 import { drawKid } from '../../ui/kids';
 import { SideGameScene } from '../SideGameScene';
@@ -566,7 +566,7 @@ function drawProp(ctx: CanvasRenderingContext2D, p: Prop, t: number): void {
     }
     case 'globo': {
       ctx.font = `bold 17px ${FONT}`;
-      const tw = ctx.measureText(p.text).width + 26;
+      const tw = ctx.measureText(upper(p.text)).width + 26;
       roundRect(ctx, p.x - tw / 2, p.y - 20, tw, 40, 16);
       ctx.fillStyle = '#fff';
       ctx.fill();

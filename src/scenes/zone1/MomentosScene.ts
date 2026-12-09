@@ -354,7 +354,7 @@ export class MomentosScene extends SideGameScene {
       ctx.fill();
       ctx.restore();
     }
-    text(ctx, MOMENT_LABEL[m], x + 62, y + 28, 24, '#fff', 'center', m === 'noche' ? '#0c1238' : '#7b4f2c');
+    text(ctx, MOMENT_LABEL[m], x + 62, y + 28, 24, '#fff', 'center', m === 'noche' ? '#0c1238' : '#7b4f2c', 116);
   }
 
   private drawSticker(ctx: CanvasRenderingContext2D, s: Sticker): void {
@@ -375,7 +375,7 @@ export class MomentosScene extends SideGameScene {
     ctx.strokeStyle = lifted ? PALETTE.orange : '#c9a77c';
     ctx.stroke();
     drawRoutine(ctx, s.r.id, 0, -12, 1.35);
-    text(ctx, s.r.label, 0, CARD.h / 2 - 15, s.r.label.length > 9 ? 13 : 16, PALETTE.ink, 'center', '');
+    text(ctx, s.r.label, 0, CARD.h / 2 - 15, 16, PALETTE.ink, 'center', '', CARD.w - 10);
     ctx.restore();
   }
 }

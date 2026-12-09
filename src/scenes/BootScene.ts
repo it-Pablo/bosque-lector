@@ -49,7 +49,7 @@ export class BootScene extends Scene {
       ctx.fillStyle = '#9fe0ff';
       ctx.fillRect(0, 0, W, H);
     }
-    text(ctx, 'Bosque Lector', W / 2, 120, 58, '#fff');
+    text(ctx, 'El Bosque de Lola', W / 2, 120, 54, '#fff', 'center', PALETTE.ink, 600);
     if (this.error) {
       text(ctx, this.error, W / 2, 300, 22, '#fff');
       return;

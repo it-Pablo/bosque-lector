@@ -87,7 +87,7 @@ export class FinaleScene extends Scene {
     }
     ctx.restore();
     const wob = Math.sin(this.t * 3) * 3;
-    text(ctx, '¡Álbum completo!', W / 2 + 60, 44 + wob, 46, '#ffe14a', 'center', '#5a2f8c');
+    text(ctx, '¡Álbum completo!', W / 2 + 60, 44 + wob, 46, '#ffe14a', 'center', '#5a2f8c', 500);
     this.lola.draw(ctx, this.t);
     // the player, with a crown
     const av = `av_${store.current?.animal ?? 'zorro'}`;

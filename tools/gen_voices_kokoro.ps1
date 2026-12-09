@@ -1,4 +1,4 @@
-﻿# Genera las voces de Bosque Lector con la skill global kokoro-tts (Kokoro-82M, offline, CPU).
+﻿# Genera las voces de El Bosque de Lola con la skill global kokoro-tts (Kokoro-82M, offline, CPU).
 # Lee assets/audio/guion_voces.json y escribe assets/audio/es/<clave>.ogg y .mp3 (mono, 24 kHz, sin silencios, -1 dBFS).
 # - Solo regenera las líneas nuevas o cuyo texto cambió. Los hashes van a build_cache/, que no entra en el build.
 # - Las claves de "_grabaciones_humanas" nunca se pisan.

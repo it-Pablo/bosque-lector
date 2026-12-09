@@ -84,7 +84,7 @@ export class MapScene extends Scene {
       ctx.lineWidth = 3;
       ctx.strokeStyle = '#fff';
       ctx.stroke();
-      text(ctx, z.name, z.labelAt.x, z.labelAt.y + 1, 18, '#fff', 'center', '');
+      text(ctx, z.name, z.labelAt.x, z.labelAt.y + 1, 18, '#fff', 'center', '', 112);
     }
     for (const e of this.entries) (e.kind === 'principal' ? this.drawMain(ctx, e) : this.drawSide(ctx, e));
     this.lola.draw(ctx, this.t);

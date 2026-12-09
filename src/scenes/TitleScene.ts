@@ -40,7 +40,7 @@ export class TitleScene extends Scene {
     ctx.save();
     ctx.translate(W / 2, this.titleY.v);
     ctx.rotate(Math.sin(this.t * 1.5) * 0.015);
-    text(ctx, 'Bosque Lector', 0, 0, 64, '#ffe14a', 'center', '#5a2f8c');
+    text(ctx, 'El Bosque de Lola', 0, 0, 60, '#ffe14a', 'center', '#5a2f8c', 600);
     text(ctx, 'Formas · Letras · Números', 0, 52, 22, '#fff', 'center', '#2f6f3a');
     ctx.restore();
     for (let i = 0; i < 3; i++) star(ctx, 120 + i * 200, 40 + Math.sin(this.t * 2 + i) * 6, 10, 4.5, '#fff8b0');

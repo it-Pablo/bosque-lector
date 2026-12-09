@@ -1,8 +1,8 @@
 {
-  "_info": "Guion de locuciones de Bosque Lector, agrupado por actividad. Cada entrada es clave -> texto; las claves son únicas en todo el archivo. El juego carga audio/es/<clave>.ogg (o .mp3); para usar voz humana, grabá el texto y guardalo con ese nombre, y agregá la clave a _grabaciones_humanas para que el TTS no la pise. Si falta el archivo, se usa la voz del navegador con este texto.",
+  "_info": "Guion de locuciones de El Bosque de Lola, agrupado por actividad. Cada entrada es clave -> texto; las claves son únicas en todo el archivo. El juego carga audio/es/<clave>.ogg (o .mp3); para usar voz humana, grabá el texto y guardalo con ese nombre, y agregá la clave a _grabaciones_humanas para que el TTS no la pise. Si falta el archivo, se usa la voz del navegador con este texto.",
   "_grabaciones_humanas": [],
   "sistema": {
-    "title_welcome": "¡Bienvenidos a Bosque Lector!",
+    "title_welcome": "¡Bienvenidos a El Bosque de Lola!",
     "title_play": "Tocá el botón verde para jugar.",
     "signin_who": "¿Quién va a jugar? Tocá tu dibujo.",
     "signin_new": "Elegí un animalito para el nuevo jugador.",
@@ -28,7 +28,7 @@
     "album_empty": "Todavía no ganaste esta insignia. ¡Jugá para conseguirla!",
     "album_full": "¡Tu álbum está completo! Tocá el trofeo para festejar otra vez.",
     "fin_1": "¡Lo lograste! ¡Completaste todo el álbum!",
-    "fin_2": "Ganaste las doce insignias del bosque: memoria, orden, números y búsqueda. ¡Sos una estrella de Bosque Lector! Gracias por jugar conmigo.",
+    "fin_2": "Ganaste las doce insignias del bosque: memoria, orden, números y búsqueda. ¡Sos una estrella de El Bosque de Lola! Gracias por jugar conmigo.",
     "nivel_1": "Nivel uno.",
     "nivel_2": "Nivel dos.",
     "nivel_3": "Nivel tres."

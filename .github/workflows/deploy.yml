@@ -1,4 +1,4 @@
-# Publica Bosque Lector en GitHub Pages en cada push a main (o a mano desde la pestaña Actions).
+# Publica El Bosque de Lola en GitHub Pages en cada push a main (o a mano desde la pestaña Actions).
 name: Desplegar en GitHub Pages
 
 on:

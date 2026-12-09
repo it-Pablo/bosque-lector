@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Bosque Lector",
+  "productName": "El Bosque de Lola",
   "version": "0.1.0",
   "identifier": "com.bosquelector.juego",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Bosque Lector",
+        "title": "El Bosque de Lola",
         "width": 1024,
         "height": 768,
         "minWidth": 640,
@@ -31,7 +31,7 @@
     "targets": ["nsis", "msi"],
     "category": "Education",
     "shortDescription": "Juego educativo para chicos de 4 a 6 años",
-    "longDescription": "Bosque Lector: memoria, orden, números, búsqueda y juego creativo, con la guía de Lola la lechuza. Funciona sin internet.",
+    "longDescription": "El Bosque de Lola: memoria, orden, números, búsqueda y juego creativo, con la guía de Lola la lechuza. Funciona sin internet.",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
     "windows": {
       "webviewInstallMode": { "type": "embedBootstrapper" },

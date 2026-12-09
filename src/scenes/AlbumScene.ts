@@ -79,7 +79,7 @@ export class AlbumScene extends Scene {
       roundRect(ctx, 40, cy - 20, 170, 40, 20);
       ctx.fillStyle = z.color;
       ctx.fill();
-      text(ctx, z.name, 125, cy + 1, 19, '#fff', 'center', '');
+      text(ctx, z.name, 125, cy + 1, 19, '#fff', 'center', '', 156);
     });
     for (const s of this.slots) {
       const cx = s.hit.x + 40;

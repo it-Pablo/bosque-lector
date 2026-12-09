@@ -84,7 +84,7 @@ export class SignInScene extends Scene {
       if (!c.plus && c.pop.s > 0.9) {
         const label = ANIMAL_LABEL[c.animal];
         const stars = c.player ? c.player.badges.length : 0;
-        text(ctx, label + (stars ? `  ★${stars}` : ''), x + w / 2, y + h + 18, 18, '#fff');
+        text(ctx, label + (stars ? `  ★${stars}` : ''), x + w / 2, y + h + 18, 18, '#fff', 'center', PALETTE.ink, w + 24);
       }
     }
     if (this.back) roundButton(ctx, 48, 436, 32, PALETTE.orange, 'back', this.back.hover, this.back.press);
