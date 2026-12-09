@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="800" height="960">
+  <!-- Lola la lechuza: personaje original de Bosque Lector -->
+  <defs>
+    <radialGradient id="body" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#a77bd9"/><stop offset="1" stop-color="#6c46a8"/></radialGradient>
+    <radialGradient id="belly" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#fff4dc"/><stop offset="1" stop-color="#f2d9a8"/></radialGradient>
+  </defs>
+  <ellipse cx="100" cy="228" rx="62" ry="9" fill="#000" opacity=".15"/>
+  <!-- feet -->
+  <g fill="#f29d38"><ellipse cx="78" cy="222" rx="16" ry="8"/><ellipse cx="122" cy="222" rx="16" ry="8"/></g>
+  <!-- ear tufts -->
+  <path d="M52 62 L40 18 L80 46 Z" fill="#6c46a8"/>
+  <path d="M148 62 L160 18 L120 46 Z" fill="#6c46a8"/>
+  <!-- body -->
+  <path d="M100 34 C155 34 178 80 176 130 C174 190 142 222 100 222 C58 222 26 190 24 130 C22 80 45 34 100 34 Z" fill="url(#body)"/>
+  <!-- wings -->
+  <path d="M30 120 C10 150 18 190 46 204 C40 176 42 148 52 128 Z" fill="#5a3891"/>
+  <path d="M170 120 C190 150 182 190 154 204 C160 176 158 148 148 128 Z" fill="#5a3891"/>
+  <!-- belly -->
+  <ellipse cx="100" cy="160" rx="50" ry="56" fill="url(#belly)"/>
+  <g fill="none" stroke="#e0bf82" stroke-width="3" stroke-linecap="round">
+    <path d="M80 140 q6 6 12 0"/><path d="M108 140 q6 6 12 0"/><path d="M92 162 q6 6 12 0"/><path d="M78 182 q6 6 12 0"/><path d="M110 182 q6 6 12 0"/>
+  </g>
+  <!-- eyes -->
+  <circle cx="72" cy="92" r="30" fill="#fff"/><circle cx="128" cy="92" r="30" fill="#fff"/>
+  <circle cx="72" cy="92" r="30" fill="none" stroke="#f6c94c" stroke-width="6"/><circle cx="128" cy="92" r="30" fill="none" stroke="#f6c94c" stroke-width="6"/>
+  <circle cx="76" cy="95" r="14" fill="#2b1d3d"/><circle cx="124" cy="95" r="14" fill="#2b1d3d"/>
+  <circle cx="81" cy="89" r="5" fill="#fff"/><circle cx="129" cy="89" r="5" fill="#fff"/>
+  <!-- beak (closed) -->
+  <path d="M90 116 L110 116 L100 134 Z" fill="#f29d38" stroke="#d97f1c" stroke-width="2" stroke-linejoin="round"/>
+  <!-- cheeks -->
+  <circle cx="48" cy="124" r="8" fill="#ff8fb1" opacity=".55"/><circle cx="152" cy="124" r="8" fill="#ff8fb1" opacity=".55"/>
+  <!-- leaf on head -->
+  <path d="M100 36 C96 20 104 8 118 6 C118 20 110 32 100 36 Z" fill="#5bbf4a" stroke="#3d8f31" stroke-width="2"/>
+</svg>

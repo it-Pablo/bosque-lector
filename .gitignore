@@ -1,0 +1,36 @@
+# Material extraído del ISO original: solo referencia técnica/pedagógica, nunca se versiona ni se distribuye
+_reference_extract/
+
+# CD original (© The Learning Company)
+raw_iso/
+
+# Entorno Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node / build
+node_modules/
+dist/
+src-tauri/target/
+
+# Intermediate TTS output
+build_cache/
+src-tauri/gen/
+
+# Material de estudio del juego original: queda solo en esta PC, no se publica
+AUDIT_ISO.md
+DECODER_NOTES.md
+GAME_SPEC.md
+CLAUDE.md
+tools/extract_audio.py
+tools/extract_images.py
+tools/itp_formats.py
+tools/parse_pcd.py
+tools/transcribe_audio.py
+tools/__pycache__/
+
+# Configuración local de Claude Code y del sistema
+.claude/
+Thumbs.db
+desktop.ini

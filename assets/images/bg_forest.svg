@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="2560" height="1920">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3f7"/><stop offset="1" stop-color="#d7f3ff"/></linearGradient>
+    <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ee06a"/><stop offset="1" stop-color="#62b847"/></linearGradient>
+    <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc95a"/><stop offset="1" stop-color="#46a043"/></linearGradient>
+    <g id="pine"><rect x="-6" y="40" width="12" height="26" fill="#8a5a33"/><path d="M0 -40 L34 20 L-34 20 Z" fill="#2f9a5a"/><path d="M0 -14 L40 46 L-40 46 Z" fill="#268a4d"/></g>
+    <g id="round"><rect x="-7" y="20" width="14" height="40" fill="#8a5a33"/><circle cx="0" cy="0" r="34" fill="#4fb35b"/><circle cx="-18" cy="10" r="22" fill="#5fc066"/><circle cx="18" cy="8" r="24" fill="#45a651"/></g>
+  </defs>
+  <rect width="640" height="480" fill="url(#sky)"/>
+  <circle cx="540" cy="80" r="44" fill="#ffe066"/>
+  <circle cx="540" cy="80" r="60" fill="#ffe066" opacity=".25"/>
+  <g fill="#fff" opacity=".95">
+    <g transform="translate(110 70)"><circle r="20"/><circle cx="22" cy="4" r="16"/><circle cx="-22" cy="6" r="14"/><rect x="-36" y="4" width="74" height="16" rx="8"/></g>
+    <g transform="translate(330 46) scale(.8)"><circle r="20"/><circle cx="22" cy="4" r="16"/><circle cx="-22" cy="6" r="14"/><rect x="-36" y="4" width="74" height="16" rx="8"/></g>
+  </g>
+  <path d="M0 300 C120 230 220 260 320 280 C430 300 520 240 640 260 L640 480 L0 480 Z" fill="url(#h2)"/>
+  <use href="#pine" transform="translate(70 262) scale(.9)"/>
+  <use href="#round" transform="translate(150 250)"/>
+  <use href="#pine" transform="translate(500 250)"/>
+  <use href="#pine" transform="translate(580 270) scale(1.1)"/>
+  <use href="#round" transform="translate(420 268) scale(.8)"/>
+  <path d="M0 360 C140 320 260 340 380 350 C500 360 560 330 640 340 L640 480 L0 480 Z" fill="url(#h1)"/>
+  <!-- flowers -->
+  <g>
+    <g transform="translate(60 410)"><circle r="6" fill="#ff7aa8"/><circle r="2.5" fill="#ffe066"/></g>
+    <g transform="translate(120 440)"><circle r="6" fill="#ffd23f"/><circle r="2.5" fill="#ff8a3d"/></g>
+    <g transform="translate(520 420)"><circle r="6" fill="#8bd3ff"/><circle r="2.5" fill="#fff"/></g>
+    <g transform="translate(590 452)"><circle r="6" fill="#ff7aa8"/><circle r="2.5" fill="#ffe066"/></g>
+    <g transform="translate(470 460)"><circle r="5" fill="#fff"/><circle r="2" fill="#ffd23f"/></g>
+  </g>
+  <!-- mushroom -->
+  <g transform="translate(560 392)"><rect x="-5" y="0" width="10" height="16" rx="4" fill="#fff4dc"/><path d="M-18 2 C-18 -18 18 -18 18 2 Z" fill="#ff5a5a"/><circle cx="-6" cy="-6" r="3" fill="#fff"/><circle cx="7" cy="-4" r="2.5" fill="#fff"/></g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="2560" height="1920">
+  <!-- Zona 4: the garden at the mouth of the cave (original art) -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a6ee"/><stop offset="1" stop-color="#efe8ff"/></linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a8f86"/><stop offset="1" stop-color="#6f655e"/></linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ed877"/><stop offset="1" stop-color="#5cb84a"/></linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#sky)"/>
+  <!-- mountain with the cave -->
+  <path d="M-20 330 L90 120 L150 170 L230 40 L330 190 L420 110 L520 230 L660 160 L660 480 L-20 480 Z" fill="url(#rock)"/>
+  <path d="M230 40 L262 88 L244 82 L228 96 L212 78 L200 86 Z" fill="#fff"/>
+  <path d="M90 120 L108 154 L94 148 L80 158 Z" fill="#fff"/>
+  <path d="M60 330 C60 240 120 200 160 200 C200 200 250 240 250 330 Z" fill="#2b2140"/>
+  <path d="M84 330 C84 258 128 228 160 228 C192 228 226 258 226 330 Z" fill="#3d2f5c"/>
+  <!-- grass -->
+  <path d="M0 320 C120 300 260 316 380 308 C500 300 580 312 640 306 L640 480 L0 480 Z" fill="url(#grass)"/>
+  <!-- little lanterns at the cave entrance -->
+  <g>
+    <rect x="52" y="292" width="6" height="40" fill="#5a3a20"/><circle cx="55" cy="288" r="10" fill="#ffd23f" opacity=".9"/>
+    <rect x="254" y="292" width="6" height="40" fill="#5a3a20"/><circle cx="257" cy="288" r="10" fill="#ffd23f" opacity=".9"/>
+  </g>
+  <!-- flowers -->
+  <g>
+    <g transform="translate(30 440)"><circle r="6" fill="#ff7aa8"/><circle r="2.5" fill="#ffe066"/></g>
+    <g transform="translate(200 458)"><circle r="6" fill="#ffd23f"/><circle r="2.5" fill="#ff8a3d"/></g>
+    <g transform="translate(470 462)"><circle r="5" fill="#fff"/><circle r="2" fill="#ffd23f"/></g>
+  </g>
+</svg>

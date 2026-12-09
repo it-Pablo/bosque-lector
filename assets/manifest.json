@@ -1,0 +1,21 @@
+{
+  "images": {
+    "lola": "images/lola.svg",
+    "lola_talk": "images/lola_talk.svg",
+    "lola_happy": "images/lola_happy.svg",
+    "bg_forest": "images/bg_forest.svg",
+    "bg_map": "images/bg_map.svg",
+    "bg_muelle": "images/bg_muelle.svg",
+    "bg_cocina": "images/bg_cocina.svg",
+    "bg_claro": "images/bg_claro.svg",
+    "bg_jardin": "images/bg_jardin.svg",
+    "av_zorro": "images/av_zorro.svg",
+    "av_oso": "images/av_oso.svg",
+    "av_gato": "images/av_gato.svg",
+    "av_rana": "images/av_rana.svg",
+    "av_pinguino": "images/av_pinguino.svg",
+    "av_tortuga": "images/av_tortuga.svg"
+  },
+  "voices": "audio/guion_voces.json",
+  "voiceDir": "audio/es"
+}

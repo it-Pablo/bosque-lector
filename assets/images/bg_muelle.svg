@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="2560" height="1920">
+  <!-- Zona 1, El muelle: lago con muelle de madera (Lola a la izquierda) y una mesa de tablones para las cartas (derecha). Arte original. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0fb"/><stop offset="1" stop-color="#d9f3ff"/></linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb8ea"/><stop offset="1" stop-color="#2f8fd0"/></linearGradient>
+    <linearGradient id="plank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d39a62"/><stop offset="1" stop-color="#b07644"/></linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98c55"/><stop offset="1" stop-color="#a86d3c"/></linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#sky)"/>
+  <!-- clouds -->
+  <g fill="#fff" opacity=".9"><ellipse cx="70" cy="110" rx="34" ry="12"/><ellipse cx="96" cy="102" rx="22" ry="14"/><ellipse cx="190" cy="70" rx="26" ry="9"/></g>
+  <!-- far hills -->
+  <path d="M0 200 C60 170 120 180 170 196 C200 186 230 180 250 186 L250 230 L0 230 Z" fill="#7cc96a"/>
+  <!-- lake -->
+  <rect x="0" y="222" width="250" height="200" fill="url(#lake)"/>
+  <g stroke="#bfeaff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8">
+    <path d="M14 246 q14 -6 28 0 q14 6 28 0"/><path d="M150 262 q14 -6 28 0 q14 6 28 0"/><path d="M40 300 q14 -6 28 0"/>
+  </g>
+  <!-- reeds -->
+  <g stroke="#3f8f45" stroke-width="4" stroke-linecap="round"><path d="M232 230 l-4 -30"/><path d="M240 232 l2 -36"/><path d="M224 234 l-10 -24"/></g>
+  <g fill="#8a5a33"><ellipse cx="228" cy="200" rx="3" ry="8"/><ellipse cx="242" cy="196" rx="3" ry="8"/></g>
+  <!-- dock where Lola stands -->
+  <g>
+    <rect x="18" y="356" width="226" height="18" fill="url(#plank)" stroke="#7b4f2c" stroke-width="2"/>
+    <rect x="18" y="374" width="226" height="18" fill="url(#plank)" stroke="#7b4f2c" stroke-width="2"/>
+    <g fill="#7b4f2c"><rect x="30" y="392" width="10" height="20"/><rect x="128" y="392" width="10" height="20"/><rect x="222" y="392" width="10" height="20"/></g>
+    <g stroke="#8a5a33" stroke-width="2"><line x1="74" y1="356" x2="74" y2="392"/><line x1="130" y1="356" x2="130" y2="392"/><line x1="186" y1="356" x2="186" y2="392"/></g>
+  </g>
+  <!-- little boat -->
+  <path d="M150 316 h70 l-10 18 h-50 Z" fill="#ff8a3d" stroke="#c4621f" stroke-width="2" stroke-linejoin="round"/>
+  <!-- card table -->
+  <rect x="244" y="4" width="392" height="394" rx="18" fill="#7b4f2c"/>
+  <rect x="252" y="12" width="376" height="378" rx="14" fill="url(#table)"/>
+  <g stroke="#94603a" stroke-width="2" opacity=".6">
+    <line x1="252" y1="88" x2="628" y2="88"/><line x1="252" y1="164" x2="628" y2="164"/><line x1="252" y1="240" x2="628" y2="240"/><line x1="252" y1="316" x2="628" y2="316"/>
+  </g>
+  <!-- ground strip for the bottom UI -->
+  <rect x="0" y="400" width="640" height="80" fill="#5bb048"/>
+  <path d="M0 400 L640 400" stroke="#4a9a3b" stroke-width="3"/>
+  <path d="M0 480 C20 440 80 420 190 410 L200 480 Z" fill="#f2d79b"/>
+  <g fill="#fff" opacity=".9"><circle cx="300" cy="452" r="3"/><circle cx="440" cy="468" r="3"/><circle cx="380" cy="430" r="2.5"/></g>
+</svg>
