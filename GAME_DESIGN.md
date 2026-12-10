@@ -1,8 +1,8 @@
 # GAME_DESIGN.md — El Bosque de Lola (diseño definitivo)
 
-Juego educativo original para chicos de 4 a 6 años, en español rioplatense (voseo). Es de diseño propio: personajes, arte, textos y voces son nuestros. De la auditoría del material de 1998 ([`GAME_SPEC.md`](GAME_SPEC.md)) solo tomamos ideas de **estructura y pedagogía**: el mapa de 4 zonas, los juegos con niveles y el refuerzo amable ante el error.
+Juego educativo original para chicos de 4 a 6 años, en español rioplatense (voseo). Es de diseño propio: personajes, arte, textos y voces son nuestros. De la auditoría del material de 1998 (documento interno, no publicado) solo tomamos ideas de **estructura y pedagogía**: el mapa de 4 zonas, los juegos con niveles y el refuerzo amable ante el error.
 
-Este documento **reemplaza la Parte III de `GAME_SPEC.md`**, que tenía 5 actividades por zona y la caja de pícnic.
+Este documento **reemplaza la propuesta inicial de la auditoría**, que tenía 5 actividades por zona y la caja de pícnic.
 
 ---
 

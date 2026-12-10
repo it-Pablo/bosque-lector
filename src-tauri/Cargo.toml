@@ -1,5 +1,5 @@
 [package]
-name = "bosque-lector"
+name = "el-bosque-de-lola"
 version = "0.1.0"
 description = "El Bosque de Lola: juego educativo offline para chicos de 4 a 6 años"
 edition = "2021"

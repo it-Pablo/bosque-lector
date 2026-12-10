@@ -1,9 +1,9 @@
 {
-  "name": "bosque-lector",
+  "name": "el-bosque-de-lola",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Juego educativo offline para niños de 4 a 6 años (remake con arte y voces propias).",
+  "description": "El Bosque de Lola: juego educativo offline para niños de 4 a 6 años, con la guía de Lola la lechuza.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
